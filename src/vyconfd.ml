@@ -230,7 +230,7 @@ let delete world token (req: request_delete) =
 let comment world token (req: request_comment) =
     try
         let () = (Lwt_log.debug @@ Printf.sprintf "[%s]\n" (Vyos1x.Util.string_of_list req.path)) |> Lwt.ignore_result in
-        let session = Session.comment world (find_session token) req.path req.comment in
+        let session = Session.comment world (find_session token) req.path req.value in
         Hashtbl.replace sessions token session;
         response_tmpl
     with Session.Session_error msg -> {response_tmpl with status=Fail; error=(Some msg)}

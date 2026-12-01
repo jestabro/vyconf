@@ -79,7 +79,7 @@ type request_rename = {
 
 type request_comment = {
   path : string list;
-  comment : string;
+  value : string;
 }
 
 type request_commit = {
@@ -376,10 +376,10 @@ let rec default_request_rename
 
 let rec default_request_comment 
   ?path:((path:string list) = [])
-  ?comment:((comment:string) = "")
+  ?value:((value:string) = "")
   () : request_comment  = {
   path;
-  comment;
+  value;
 }
 
 let rec default_request_commit 
@@ -718,12 +718,12 @@ let default_request_rename_mutable () : request_rename_mutable = {
 
 type request_comment_mutable = {
   mutable path : string list;
-  mutable comment : string;
+  mutable value : string;
 }
 
 let default_request_comment_mutable () : request_comment_mutable = {
   path = [];
-  comment = "";
+  value = "";
 }
 
 type request_commit_mutable = {
@@ -1086,7 +1086,7 @@ let rec pp_request_rename fmt (v:request_rename) =
 let rec pp_request_comment fmt (v:request_comment) = 
   let pp_i fmt () =
     Pbrt.Pp.pp_record_field ~first:true "path" (Pbrt.Pp.pp_list Pbrt.Pp.pp_string) fmt v.path;
-    Pbrt.Pp.pp_record_field ~first:false "comment" Pbrt.Pp.pp_string fmt v.comment;
+    Pbrt.Pp.pp_record_field ~first:false "value" Pbrt.Pp.pp_string fmt v.value;
   in
   Pbrt.Pp.pp_brk pp_i fmt ()
 
@@ -1510,7 +1510,7 @@ let rec encode_pb_request_comment (v:request_comment) encoder =
     Pbrt.Encoder.string x encoder;
     Pbrt.Encoder.key 1 Pbrt.Bytes encoder; 
   ) v.path encoder;
-  Pbrt.Encoder.string v.comment encoder;
+  Pbrt.Encoder.string v.value encoder;
   Pbrt.Encoder.key 2 Pbrt.Bytes encoder; 
   ()
 
@@ -2295,7 +2295,7 @@ let rec decode_pb_request_rename d =
 let rec decode_pb_request_comment d =
   let v = default_request_comment_mutable () in
   let continue__= ref true in
-  let comment_is_set = ref false in
+  let value_is_set = ref false in
   while !continue__ do
     match Pbrt.Decoder.key d with
     | None -> (
@@ -2307,16 +2307,16 @@ let rec decode_pb_request_comment d =
     | Some (1, pk) -> 
       Pbrt.Decoder.unexpected_payload "Message(request_comment), field(1)" pk
     | Some (2, Pbrt.Bytes) -> begin
-      v.comment <- Pbrt.Decoder.string d; comment_is_set := true;
+      v.value <- Pbrt.Decoder.string d; value_is_set := true;
     end
     | Some (2, pk) -> 
       Pbrt.Decoder.unexpected_payload "Message(request_comment), field(2)" pk
     | Some (_, payload_kind) -> Pbrt.Decoder.skip d payload_kind
   done;
-  begin if not !comment_is_set then Pbrt.Decoder.missing_field "comment" end;
+  begin if not !value_is_set then Pbrt.Decoder.missing_field "value" end;
   ({
     path = v.path;
-    comment = v.comment;
+    value = v.value;
   } : request_comment)
 
 let rec decode_pb_request_commit d =

@@ -152,7 +152,7 @@ let comment client path =
     let last = Array.length path_arr - 1 in
     let value = path_arr.(last) in
     let path = Array.to_list (Array.sub path_arr 0 last) in
-    let req = Comment {path=path; comment=value} in
+    let req = Comment {path=path; value=value} in
     let%lwt resp = do_request client req in
     match resp.status with
     | Success -> Lwt.return (Ok "")

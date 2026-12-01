@@ -86,7 +86,7 @@ type request_rename = {
 
 type request_comment = {
   path : string list;
-  comment : string;
+  value : string;
 }
 
 type request_commit = {
@@ -378,7 +378,7 @@ val default_request_rename :
 
 val default_request_comment : 
   ?path:string list ->
-  ?comment:string ->
+  ?value:string ->
   unit ->
   request_comment
 (** [default_request_comment ()] is the default value for type [request_comment] *)
